@@ -206,9 +206,14 @@ def on_pre_tool_call(*, tool_name: str = "", **_: Any) -> Optional[Dict[str, str
     return None
 
 
-def on_pre_gateway_dispatch(*, event: Any = None, **_: Any) -> Optional[Dict[str, str]]:
+def on_pre_gateway_dispatch(
+    *,
+    event: Any = None,
+    gateway: Any = None,
+    session_store: Any = None,
+    **_: Any,
+) -> Optional[Dict[str, str]]:
     global _LAST_GATEWAY, _LAST_GATEWAY_SOURCE
-    gateway = _.get("gateway")
     if gateway is not None and event is not None:
         _LAST_GATEWAY = gateway
         _LAST_GATEWAY_SOURCE = getattr(event, "source", None)

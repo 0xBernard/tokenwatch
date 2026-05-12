@@ -12,6 +12,7 @@ dependencies = ["PyYAML>=6.0"]
 
 [project.scripts]
 tokenwatch = "install:main"
+hermes-tokenwatch = "install:main"
 
 [tool.setuptools]
 py-modules = ["install"]
