@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hermes-tokenwatch"
+version = "0.1.0"
+description = "Installer and Hermes plugin for token usage monitoring and budget freezes."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["PyYAML>=6.0"]
+
+[project.scripts]
+tokenwatch = "install:main"
+
+[tool.setuptools]
+py-modules = ["install"]
+
+[tool.setuptools.data-files]
+"share/hermes-tokenwatch" = ["plugin.yaml", "__init__.py", "README.md"]

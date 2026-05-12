@@ -1,0 +1,11 @@
+name: tokenwatch
+version: 0.1.0
+description: Monitor Hermes token usage, notify at thresholds, and freeze tool/gateway activity at configured limits.
+provides_hooks:
+  - pre_api_request
+  - post_api_request
+  - pre_tool_call
+  - pre_gateway_dispatch
+  - on_session_start
+  - on_session_end
+provides_tools: []
